@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Rating — Mix Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="deck">
+    <header class="brand">
+      <span class="brand__mark">●</span>
+      <span class="brand__name">Arteon Music</span>
+      <span class="brand__by">by Jason</span>
+    </header>
+
+    <!-- RATING STATE -->
+    <section class="card" id="rating-card" aria-labelledby="rating-title">
+      <div class="meter" aria-hidden="true">
+        <span class="meter__bar"></span>
+        <span class="meter__bar"></span>
+        <span class="meter__bar"></span>
+        <span class="meter__bar"></span>
+        <span class="meter__bar"></span>
+      </div>
+
+      <span class="eyebrow">Session Feedback</span>
+      <h1 id="rating-title">How was this mix?</h1>
+      <p class="subtext">Rate the track from 1 (needs work) to 5 (on repeat). Your score helps tune the next session.</p>
+
+      <fieldset class="dial-group" id="dial-group">
+        <legend class="sr-only">Select a rating from 1 to 5</legend>
+        <button type="button" class="dial" data-rating="1" aria-pressed="false">1</button>
+        <button type="button" class="dial" data-rating="2" aria-pressed="false">2</button>
+        <button type="button" class="dial" data-rating="3" aria-pressed="false">3</button>
+        <button type="button" class="dial" data-rating="4" aria-pressed="false">4</button>
+        <button type="button" class="dial" data-rating="5" aria-pressed="false">5</button>
+      </fieldset>
+
+      <p class="error-msg" id="error-msg" role="alert">Pick a number before you submit — the mix needs a score.</p>
+
+      <button type="button" class="submit-btn" id="submit-btn">Submit Score</button>
+    </section>
+
+    <!-- THANK YOU STATE -->
+    <section class="card card--result is-hidden" id="result-card" aria-labelledby="result-title" aria-live="polite">
+      <div class="pill" id="result-pill">
+        <span id="result-number">--</span>&nbsp;/&nbsp;5
+      </div>
+      <h1 id="result-title">Score Logged</h1>
+      <p class="subtext" id="result-text">Thanks — we've saved your rating for this session.</p>
+      <button type="button" class="submit-btn submit-btn--ghost" id="reset-btn">Rate Again</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

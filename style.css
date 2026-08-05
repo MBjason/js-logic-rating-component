@@ -1,0 +1,275 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #12100e;
+  --card: #1c1a17;
+  --card-border: #2c2822;
+  --cream: #f1ede4;
+  --muted: #a39e91;
+  --gold: #e8a33d;
+  --gold-dim: #7a5c26;
+  --olive: #6b7156;
+  --rust: #c1502e;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(232, 163, 61, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(107, 113, 86, 0.08), transparent 45%);
+  color: var(--cream);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Card ---------- */
+.deck { width: 100%; max-width: 400px; position: relative; }
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 4px 18px;
+}
+
+.brand__mark {
+  color: var(--gold);
+  font-size: 10px;
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.brand__by {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand__mark { animation: none; opacity: 0.9; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 36px 32px 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+
+.is-hidden { display: none; }
+
+/* VU meter signature element */
+.meter {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 22px;
+  margin-bottom: 22px;
+}
+
+.meter__bar {
+  flex: 1;
+  background: var(--gold-dim);
+  height: 35%;
+  border-radius: 2px;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.meter__bar:nth-child(1) { animation-delay: 0s; }
+.meter__bar:nth-child(2) { animation-delay: 0.15s; }
+.meter__bar:nth-child(3) { animation-delay: 0.3s; }
+.meter__bar:nth-child(4) { animation-delay: 0.1s; }
+.meter__bar:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes pulse {
+  0%, 100% { height: 30%; background: var(--gold-dim); }
+  50% { height: 90%; background: var(--gold); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter__bar { animation: none; height: 60%; }
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--cream);
+}
+
+.subtext {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 26px;
+}
+
+/* ---------- Rating dials ---------- */
+.dial-group {
+  display: flex;
+  gap: 10px;
+  border: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.dial {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: #262219;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dial:hover {
+  border-color: var(--gold-dim);
+  color: var(--cream);
+}
+
+.dial:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dial[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1c1a17;
+  transform: translateY(-3px);
+}
+
+/* ---------- Error state ---------- */
+.error-msg {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--rust);
+  margin: -8px 0 18px;
+}
+
+.error-msg.is-visible {
+  display: block;
+}
+
+.dial-group.has-error .dial {
+  border-color: var(--rust);
+}
+
+/* ---------- Buttons ---------- */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #1c1a17;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover { background: #f0b358; }
+.submit-btn:active { transform: scale(0.98); }
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.submit-btn--ghost {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--cream);
+}
+
+.submit-btn--ghost:hover { background: #262219; }
+
+/* ---------- Result state ---------- */
+.card--result { text-align: center; }
+
+.pill {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--olive);
+  background: rgba(107, 113, 86, 0.14);
+  border: 1px solid rgba(107, 113, 86, 0.35);
+  border-radius: 999px;
+  padding: 6px 18px;
+  margin: 0 auto 20px;
+}
+
+#result-number {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-right: 2px;
+}
+
+.card--result .subtext { margin-bottom: 24px; }
+
+@media (max-width: 380px) {
+  .card { padding: 28px 22px 26px; }
+  h1 { font-size: 24px; }
+}
